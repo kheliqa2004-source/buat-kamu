@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Pacar Tercantik 💙</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background: linear-gradient(135deg,#c6f1ff,#9ad8ff,#7ecbff);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ===== SURAT PEMBUKA ===== */
+.opening {
+  width: 380px;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 20px;
+  text-align: center;
+  color: #003366;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  animation: fade 1s ease;
+}
+
+.opening h1 {
+  font-size: 20px;
+}
+
+.opening p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.start-btn {
+  margin-top: 10px;
+  background: #003366;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* ===== SLIDER (ISI KAMU TIDAK DIUBAH) ===== */
+.card {
+  display: none;
+  width: 380px;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(14px);
+  border-radius: 25px;
+  padding: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+}
+
+.slider {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.4s ease;
+}
+
+.slide {
+  min-width: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+.caption-box {
+  margin-top: 8px;
+  background: rgba(255,255,255,0.8);
+  padding: 10px;
+  border-radius: 15px;
+  font-size: 13px;
+  line-height: 1.4;
+  max-height: 110px;
+  overflow-y: auto;
+  color: #003366;
+}
+
+.nav {
+  margin-top: 8px;
+  text-align: center;
+}
+
+button {
+  background: #003366;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+/* dekor hati */
+.heart {
+  position: absolute;
+  font-size: 22px;
+  color: #66ccff;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f6d5dbf68.mp3">
+</audio>
+
+<!-- ===== SURAT AWAL ===== -->
+<div class="opening" id="opening">
+  <h1>Untuk pacarku yang paling cantik 💌</h1>
+  <p>
+    Hari ini adalah hari paling spesial karena kamu lahir ke dunia.
+    Aku cuma mau kamu tahu… kamu itu berharga banget buat aku.
+    Terima kasih sudah hadir dan jadi warna paling indah di hidup aku.
+  </p>
+  <button class="start-btn" onclick="start()">coba klik deh💙</button>
+</div>
+
+<!-- ===== SLIDER KAMU ===== -->
+<div class="card" id="card">
+
+  <div class="slider" id="slider">
+    <div class="slides" id="slides">
+
+      <div class="slide"><img src="fotobox1.jpeg"></div>
+      <div class="slide"><img src="fotobox2.jpeg"></div>
+      <div class="slide"><img src="fotobox3.jpeg"></div>
+      <div class="slide"><img src="fotobox4.jpeg"></div>
+
+    </div>
+  </div>
+
+  <div class="caption-box" id="caption"></div>
+
+  <div class="nav">
+    <button onclick="prev()">◀</button>
+    <button onclick="next()">▶</button>
+  </div>
+
+</div>
+
+<script>
+const texts = [
+"HAPPYY BIRTHDAYYYYY MYYY LOVEEEEEEEEEEE😘😘😘😘😘😘😘💙",
+"wihhhh umurr kamu udah kepala 2, semogaaa apa yang kamu impikan tercapai semogaa rezeki kamuuuuu makinn lancar semogaa cepet penempatan jugaaaa dan penempatan nya di tempat yang enak (weekend libur), harus selalu sehat juga mulai perbaiki pola makan sama jam tidur jangan ngasal, aku bangga banget sama kamu sudah melewati rintangan lika liku sampai di umur kamu yang sekarang ",
+" maaf kalo aku belum bisa ngasih apa apa ke kamuuuu aku berharap dengan umur kamu yang udah menyentuh kepala 2 kamu bisa terus berkembang aku akan selalu ada di sisi kamu, aku berusaha yang terbaik untuk kamu 💙",
+"Happy birthday, 20 tahun cewe paling spesial buat aku. Semoga tahun ini penuh cerita seru, dan aku tetap jadi bagian paling favorit di cerita kamu 💐💙🤍🤍🪐🪐🪐🪐🪐🪐🪐😘😘😘😘😘😘😘💐💙"
+];
+
+let index = 0;
+const slides = document.getElementById("slides");
+const caption = document.getElementById("caption");
+
+function start(){
+  document.getElementById("opening").style.display="none";
+  document.getElementById("card").style.display="block";
+  update();
+}
+
+function update(){
+  slides.style.transform=`translateX(-${index*100}%)`;
+  caption.innerText=texts[index];
+}
+
+function next(){ if(index<3) index++; update(); }
+function prev(){ if(index>0) index--; update(); }
+
+/* swipe */
+let startX=0;
+slider.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+slider.addEventListener("touchend",e=>{
+  let endX=e.changedTouches[0].clientX;
+  if(startX-endX>50) next();
+  if(endX-startX>50) prev();
+});
+
+/* hati jatuh */
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💙";
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*20+15+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+}
+setInterval(heart,400);
+</script>
+
+</body>
+</html>
